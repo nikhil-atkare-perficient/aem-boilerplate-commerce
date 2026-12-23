@@ -66,6 +66,8 @@ import {
 } from './constants.js';
 
 import { rootLink } from '../../scripts/commerce.js';
+import { getCartPath, getCheckoutAddresses, getCheckoutContract } from '../../scripts/service-contracts.js';
+import renderContractAddresses from './contract-addresses.js';
 
 // Initializers
 import '../../scripts/initializers/account.js';
@@ -82,13 +84,20 @@ function redirectToCartIfEmpty(cartData) {
   const isOrderPlaced = events.lastPayload('order/placed') !== undefined;
 
   if (!isOrderPlaced && (cartData === null || cartData?.items?.length === 0)) {
-    window.location.href = rootLink('/cart');
+    window.location.href = rootLink(getCartPath());
   }
 }
 
 export default async function decorate(block) {
-  setMetaTags('Checkout');
-  document.title = 'Checkout';
+  // Service Contracts: on /checkout?contract=<id> the page works on the contract's cart
+  const contract = getCheckoutContract();
+  const checkoutTitle = contract ? `Service Contract Checkout: ${contract.name}` : 'Checkout';
+  // Service Contracts: the contract's addresses are already on its cart and are shown
+  // read-only. No address form, address list or "bill to shipping" box is rendered.
+  const contractAddresses = contract ? getCheckoutAddresses() : null;
+
+  setMetaTags(checkoutTitle);
+  document.title = checkoutTitle;
 
   const cartData = events.lastPayload('cart/initialized');
   redirectToCartIfEmpty(cartData);
@@ -203,7 +212,7 @@ export default async function decorate(block) {
   ] = await Promise.all([
     renderMergedCartBanner($mergedCartBanner),
 
-    renderCheckoutHeader($heading, 'Checkout'),
+    renderCheckoutHeader($heading, checkoutTitle),
 
     renderServerError($serverError, $content),
 
@@ -211,15 +220,17 @@ export default async function decorate(block) {
 
     renderLoginForm($login),
 
-    renderShippingAddressFormSkeleton($shippingForm),
+    contract
+      ? renderContractAddresses($shippingForm, contractAddresses)
+      : renderShippingAddressFormSkeleton($shippingForm),
 
-    renderBillToShippingAddress($billToShipping),
+    contract ? null : renderBillToShippingAddress($billToShipping),
 
     renderShippingMethods($delivery),
 
     renderPaymentMethods($paymentMethods),
 
-    renderBillingAddressFormSkeleton($billingForm),
+    contract ? null : renderBillingAddressFormSkeleton($billingForm),
 
     renderOrderSummary($orderSummary),
 
@@ -232,6 +243,10 @@ export default async function decorate(block) {
 
   async function initializeCheckout(data) {
     await initReCaptcha(0);
+    if (contract) {
+      removeOverlaySpinner(loaderRef, $loader, $loaderStatus);
+      return;
+    }
     if (data.isGuest) await displayGuestAddressForms(data);
     else {
       removeOverlaySpinner(loaderRef, $loader, $loaderStatus);
@@ -308,6 +323,7 @@ export default async function decorate(block) {
   }
 
   function handleCheckoutValues(payload) {
+    if (contract) return;
     const { isBillToShipping } = payload;
     $billingForm.style.display = isBillToShipping ? 'none' : 'block';
   }

@@ -69,6 +69,7 @@ import {
   rootLink,
   renderCartItemPromotions,
 } from '../../scripts/commerce.js';
+import { getCartPath } from '../../scripts/service-contracts.js';
 
 // Constants
 import {
@@ -231,7 +232,7 @@ export const renderServerError = async (container, contentElement) => renderCont
 export const renderOutOfStock = async (container) => renderContainer(
   CONTAINERS.OUT_OF_STOCK,
   async () => CheckoutProvider.render(OutOfStock, {
-    routeCart: () => rootLink('/cart'),
+    routeCart: () => rootLink(getCartPath()),
     onCartProductsUpdate: (items) => {
       cartApi.updateProductsFromCart(items).catch(console.error);
     },
@@ -502,7 +503,7 @@ export const renderCartSummaryList = async (container) => renderContainer(
           );
           const editCartLink = document.createElement('a');
           editCartLink.classList.add('cart-summary-list__edit');
-          editCartLink.href = rootLink('/cart');
+          editCartLink.href = rootLink(getCartPath());
           editCartLink.rel = 'noreferrer';
           editCartLink.innerText = placeholders?.Checkout?.Summary?.Edit;
           editCartLink.setAttribute('aria-label', `${placeholders?.Checkout?.Summary?.Edit} cart`);

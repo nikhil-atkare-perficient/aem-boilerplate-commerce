@@ -1,8 +1,8 @@
 {
   "public": {
     "default": {
-      "commerce-core-endpoint": "https://www.aemshop.net/graphql",
-      "commerce-endpoint": "https://www.aemshop.net/cs-graphql",
+      "commerce-core-endpoint": "https://mesh.poc-api-mesh.test/graphql",
+      "commerce-endpoint": "https://mesh.poc-api-mesh.test/graphql",
       "commerce-assets-enabled": true,
       "commerce-free-gifts-enabled": true,
       "headers": {
@@ -26,7 +26,7 @@
         "store-code": "main_website_store",
         "store-id": 1,
         "store-name": "Main Website Store",
-        "store-url": "https://www.aemshop.net",
+        "store-url": "https://poc-magento.test",
         "store-view-code": "default",
         "store-view-id": 1,
         "store-view-name": "Default Store View",
