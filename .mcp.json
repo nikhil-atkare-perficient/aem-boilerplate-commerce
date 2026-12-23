@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "dropins": {
+      "command": "npx",
+      "args": [
+        "--yes",
+        "@dropins/ai-tools"
+      ]
+    },
+    "commerce-extensibility": {
+      "command": "node",
+      "args": [
+        "node_modules/@adobe-commerce/commerce-extensibility-tools/index.js"
+      ],
+      "env": {}
+    }
+  }
+}

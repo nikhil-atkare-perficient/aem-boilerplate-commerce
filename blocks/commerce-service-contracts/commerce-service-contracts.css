@@ -1,0 +1,222 @@
+.commerce-service-contracts {
+  display: grid;
+  gap: var(--spacing-medium);
+}
+
+.commerce-service-contracts.commerce-service-contracts--busy {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.commerce-service-contracts .commerce-service-contracts__header h2 {
+  margin: 0 0 var(--spacing-xsmall);
+  font: var(--type-headline-1-font);
+}
+
+.commerce-service-contracts .commerce-service-contracts__header p {
+  margin: 0;
+  color: var(--color-neutral-700);
+  font: var(--type-body-2-default-font);
+}
+
+.commerce-service-contracts .commerce-service-contracts__add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--spacing-small);
+}
+
+.commerce-service-contracts label {
+  display: grid;
+  gap: 4px;
+  color: var(--color-neutral-700);
+  font: var(--type-details-caption-1-font);
+}
+
+.commerce-service-contracts input,
+.commerce-service-contracts select {
+  box-sizing: border-box;
+  min-width: 0;
+  height: 40px;
+  border: 1px solid var(--color-neutral-600);
+  border-radius: var(--shape-border-radius-1);
+  padding: 0 var(--spacing-xsmall);
+  background: var(--color-neutral-50);
+  color: var(--color-neutral-900);
+  font: var(--type-body-2-default-font);
+}
+
+.commerce-service-contracts input[type='text'] {
+  width: 240px;
+  max-width: 100%;
+}
+
+.commerce-service-contracts input[type='number'] {
+  width: 88px;
+}
+
+.commerce-service-contracts select {
+  width: 480px;
+  max-width: 100%;
+}
+
+.commerce-service-contracts select:disabled {
+  background: var(--color-neutral-300);
+  color: var(--color-neutral-700);
+}
+
+.commerce-service-contracts .commerce-service-contracts__list {
+  display: grid;
+  gap: var(--spacing-medium);
+}
+
+.commerce-service-contracts .commerce-service-contracts__contract {
+  display: grid;
+  gap: var(--spacing-small);
+  border: 1px solid var(--color-neutral-400);
+  border-radius: var(--shape-border-radius-2);
+  padding: var(--spacing-medium);
+  background: var(--color-neutral-50);
+}
+
+.commerce-service-contracts .commerce-service-contracts__contract-header,
+.commerce-service-contracts .commerce-service-contracts__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-small);
+}
+
+.commerce-service-contracts .commerce-service-contracts__contract-header h3 {
+  margin: 0;
+  font: var(--type-headline-2-default-font);
+  overflow-wrap: anywhere;
+}
+
+.commerce-service-contracts .commerce-service-contracts__number {
+  color: var(--color-neutral-700);
+  font: var(--type-body-2-default-font);
+}
+
+.commerce-service-contracts .commerce-service-contracts__address {
+  display: grid;
+  gap: var(--spacing-xsmall);
+  border-top: 1px solid var(--color-neutral-300);
+  padding-top: var(--spacing-small);
+}
+
+.commerce-service-contracts .commerce-service-contracts__address-card {
+  display: grid;
+  gap: 2px;
+  color: var(--color-neutral-800);
+  font: var(--type-body-2-default-font);
+  font-style: normal;
+}
+
+.commerce-service-contracts .commerce-service-contracts__address-card span:first-child {
+  font: var(--type-body-2-strong-font);
+}
+
+.commerce-service-contracts .commerce-service-contracts__notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-small);
+  border: 1px solid var(--color-alert-800);
+  border-radius: var(--shape-border-radius-2);
+  padding: var(--spacing-small) var(--spacing-medium);
+  color: var(--color-alert-800);
+  font: var(--type-body-2-default-font);
+}
+
+.commerce-service-contracts .commerce-service-contracts__notice p {
+  margin: 0;
+}
+
+.commerce-service-contracts .commerce-service-contracts__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-xsmall);
+}
+
+.commerce-service-contracts .commerce-service-contracts__lines {
+  width: 100%;
+  border-collapse: collapse;
+  font: var(--type-body-2-default-font);
+}
+
+.commerce-service-contracts .commerce-service-contracts__lines th,
+.commerce-service-contracts .commerce-service-contracts__lines td {
+  border-bottom: 1px solid var(--color-neutral-300);
+  padding: var(--spacing-xsmall);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.commerce-service-contracts .commerce-service-contracts__lines th {
+  color: var(--color-neutral-700);
+  font: var(--type-details-caption-1-font);
+}
+
+.commerce-service-contracts .commerce-service-contracts__lines td:last-child {
+  text-align: right;
+}
+
+.commerce-service-contracts .commerce-service-contracts__message {
+  min-height: 0;
+  margin: 0;
+  color: var(--color-positive-800);
+  font: var(--type-body-2-default-font);
+}
+
+.commerce-service-contracts .commerce-service-contracts__message:empty {
+  display: none;
+}
+
+.commerce-service-contracts .commerce-service-contracts__message.commerce-service-contracts__message--error {
+  color: var(--color-alert-800);
+}
+
+.commerce-service-contracts .commerce-service-contracts__empty,
+.commerce-service-contracts .commerce-service-contracts__subtotal,
+.commerce-service-contracts .commerce-service-contracts__orders {
+  margin: 0;
+  font: var(--type-body-2-default-font);
+}
+
+.commerce-service-contracts .commerce-service-contracts__note {
+  margin: 0;
+  color: var(--color-neutral-700);
+  font: var(--type-details-caption-1-font);
+}
+
+@media (max-width: 699px) {
+  .commerce-service-contracts .commerce-service-contracts__lines thead {
+    display: none;
+  }
+
+  .commerce-service-contracts .commerce-service-contracts__lines tr {
+    display: grid;
+    gap: 4px;
+    border-bottom: 1px solid var(--color-neutral-300);
+    padding: var(--spacing-xsmall) 0;
+  }
+
+  .commerce-service-contracts .commerce-service-contracts__lines td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-small);
+    border: 0;
+    padding: 0;
+  }
+
+  .commerce-service-contracts .commerce-service-contracts__lines td[data-label]::before {
+    content: attr(data-label);
+    color: var(--color-neutral-700);
+    font: var(--type-details-caption-1-font);
+  }
+}

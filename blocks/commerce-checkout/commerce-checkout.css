@@ -296,3 +296,52 @@
         margin-top: 0;
     }
 }
+
+/* Service Contracts: read-only addresses on a contract checkout */
+.checkout__shipping-form .checkout-contract-addresses {
+    display: grid;
+    gap: var(--spacing-medium);
+}
+
+.checkout__shipping-form .checkout-contract-addresses__title {
+    font: var(--type-headline-2-default-font);
+    letter-spacing: var(--type-headline-2-default-letter-spacing);
+    color: var(--color-neutral-800);
+    margin: 0 0 var(--spacing-small) 0;
+}
+
+.checkout__shipping-form .checkout-contract-addresses__address {
+    display: flex;
+    flex-direction: column;
+}
+
+.checkout__shipping-form .checkout-contract-addresses__card {
+    display: grid;
+    flex: 1;
+    align-content: start;
+    gap: 2px;
+    border: var(--shape-border-width-1) solid var(--color-neutral-400);
+    border-radius: var(--shape-border-radius-2);
+    padding: var(--spacing-medium);
+    background: var(--color-neutral-100);
+    color: var(--color-neutral-800);
+    font: var(--type-body-2-default-font);
+    font-style: normal;
+}
+
+.checkout__shipping-form .checkout-contract-addresses__card span:first-child {
+    font: var(--type-body-2-strong-font);
+}
+
+.checkout__shipping-form .checkout-contract-addresses__note {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--color-neutral-700);
+    font: var(--type-details-caption-1-font);
+}
+
+@media (min-width: 600px) {
+    .checkout__shipping-form .checkout-contract-addresses {
+        grid-template-columns: 1fr 1fr;
+    }
+}

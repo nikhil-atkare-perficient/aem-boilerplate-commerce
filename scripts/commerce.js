@@ -14,6 +14,7 @@ import {
   readBlockConfig,
 } from './aem.js';
 import initializeDropins from './initializers/index.js';
+import { installCartPin, prepareServiceContracts } from './service-contracts.js';
 
 let consentGranted = false;
 
@@ -52,6 +53,9 @@ function sanitizeName(name) {
 
 // Core Fetch GraphQL Instance
 export const CORE_FETCH_GRAPHQL = new FetchGraphQL();
+
+// Service Contracts: pin every page to its own cart (see service-contracts.js)
+installCartPin(CORE_FETCH_GRAPHQL);
 
 // Catalog Service Fetch GraphQL Instance
 export const CS_FETCH_GRAPHQL = new FetchGraphQL();
@@ -336,6 +340,9 @@ export async function initializeCommerce() {
   // Set Fetch GraphQL (Catalog Service)
   CS_FETCH_GRAPHQL.setEndpoint(await commerceEndpointWithQueryParams());
   CS_FETCH_GRAPHQL.setFetchGraphQlHeaders((prev) => ({ ...prev, ...getHeaders('cs') }));
+
+  // Service Contracts: the cart pin is ready before any drop-in asks for the cart
+  await prepareServiceContracts();
 
   return initializeDropins();
 }

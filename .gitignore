@@ -17,3 +17,7 @@ scripts/__dropins__/**/*.map
 !AGENTS.md
 
 .scout/
+
+.hlx/.da-token*.json
+
+content
